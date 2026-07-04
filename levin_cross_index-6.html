@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levin Cross - Live Beyond Ordinary</title>
+
+<style>
+/* ===== Base Reset ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{
+  background:#0a0a0f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Aurora Background */
+.aurora{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background: radial-gradient(circle at 20% 20%, #6a00ff55, transparent 40%),
+              radial-gradient(circle at 80% 30%, #00d4ff55, transparent 40%),
+              radial-gradient(circle at 50% 80%, #ff00aa33, transparent 50%);
+  filter: blur(60px);
+  animation: move 10s infinite alternate;
+  z-index:-1;
+}
+@keyframes move{
+  0%{transform:scale(1) translate(0,0);}
+  100%{transform:scale(1.2) translate(20px,20px);}
+}
+
+/* Glass UI */
+.glass{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:20px;
+  margin:20px;
+}
+
+/* Layout */
+header{
+  text-align:center;
+  padding:60px 20px;
+}
+h1{font-size:3rem;}
+.tagline{opacity:0.7;margin-top:10px;}
+
+section{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+/* Buttons */
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#6a00ff;
+  color:white;
+  cursor:pointer;
+  margin:5px;
+}
+
+/* Inputs */
+input{
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin:5px;
+}
+
+/* Feature Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+/* Mouse Glow */
+.glow{
+  position:fixed;
+  width:20px;height:20px;
+  border-radius:50%;
+  pointer-events:none;
+  background:rgba(255,255,255,0.3);
+  mix-blend-mode:screen;
+  transform:translate(-50%,-50%);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<div class="glow" id="glow"></div>
+
+<header>
+  <h1>Levin Cross</h1>
+  <p class="tagline">Live Beyond Ordinary</p>
+</header>
+
+<section class="glass">
+  <h2>Smart Search</h2>
+  <input id="search" placeholder="Search notes...">
+  <p id="searchResult"></p>
+</section>
+
+<section class="glass grid">
+  <div>
+    <h3>Calculator</h3>
+    <input id="a" placeholder="A">
+    <input id="b" placeholder="B">
+    <button onclick="calc()">Add</button>
+    <p id="calcResult"></p>
+  </div>
+
+  <div>
+    <h3>Notes</h3>
+    <input id="note">
+    <button onclick="addNote()">Add</button>
+    <ul id="notes"></ul>
+  </div>
+
+  <div>
+    <h3>Countdown</h3>
+    <input id="time" placeholder="Seconds">
+    <button onclick="startTimer()">Start</button>
+    <p id="timer"></p>
+  </div>
+</section>
+
+<script>
+// Mouse glow
+document.addEventListener("mousemove", (e)=>{
+  const glow = document.getElementById("glow");
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+// Calculator
+function calc(){
+  let a = parseFloat(document.getElementById("a").value)||0;
+  let b = parseFloat(document.getElementById("b").value)||0;
+  document.getElementById("calcResult").innerText = a+b;
+}
+
+// Notes
+function addNote(){
+  let note = document.getElementById("note").value;
+  let li = document.createElement("li");
+  li.innerText = note;
+  document.getElementById("notes").appendChild(li);
+}
+
+// Countdown
+function startTimer(){
+  let t = parseInt(document.getElementById("time").value);
+  let el = document.getElementById("timer");
+  let interval = setInterval(()=>{
+    el.innerText = t;
+    t--;
+    if(t<0) clearInterval(interval);
+  },1000);
+}
+
+// Smart search (basic)
+document.getElementById("search").addEventListener("input", function(){
+  document.getElementById("searchResult").innerText =
+    "Searching: " + this.value;
+});
+</script>
+
+</body>
+</html>

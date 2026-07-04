@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levin Cross - Phase 3</title>
+
+<link rel="manifest" href="data:application/manifest+json,{
+  \"name\": \"Levin Cross\",
+  \"short_name\": \"LevinCross\",
+  \"start_url\": \".\",
+  \"display\": \"standalone\",
+  \"background_color\": \"#0f0f1a\",
+  \"theme_color\": \"#6c5ce7\",
+  \"icons\": []
+}">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg,#0f0f1a,#1b1b2f);
+  color:white;
+  overflow-x:hidden;
+}
+
+header{
+  padding:20px;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.container{
+  padding:20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card{
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+}
+
+button{
+  padding:10px 14px;
+  border:none;
+  border-radius:10px;
+  background:#6c5ce7;
+  color:white;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:10px;
+  border:none;
+}
+
+.small{
+  font-size:12px;
+  opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>⚡ Levin Cross - Phase 3</header>
+
+<div class="container">
+
+<div class="card">
+<h3>🧠 Notes (Auto Save)</h3>
+<textarea id="notes" placeholder="Write your notes..."></textarea>
+<div class="small">Saved in localStorage</div>
+</div>
+
+<div class="card">
+<h3>📊 Habit Streak</h3>
+<p id="streak">Current Streak: 0 days</p>
+<button onclick="increaseStreak()">+1 Day</button>
+</div>
+
+<div class="card">
+<h3>⏳ Countdown Timer</h3>
+<input id="time" type="number" placeholder="Seconds">
+<button onclick="startTimer()">Start</button>
+<p id="timerDisplay"></p>
+</div>
+
+<div class="card">
+<h3>🔔 Notification Test</h3>
+<button onclick="notify()">Send Notification</button>
+</div>
+
+</div>
+
+<script>
+
+// Notes save
+let notes = document.getElementById("notes");
+notes.value = localStorage.getItem("notes") || "";
+notes.addEventListener("input", ()=>{
+  localStorage.setItem("notes", notes.value);
+});
+
+// Streak system
+let streak = localStorage.getItem("streak") || 0;
+document.getElementById("streak").innerText = "Current Streak: " + streak + " days";
+
+function increaseStreak(){
+  streak++;
+  localStorage.setItem("streak", streak);
+  document.getElementById("streak").innerText = "Current Streak: " + streak + " days";
+}
+
+// Timer
+function startTimer(){
+  let t = parseInt(document.getElementById("time").value);
+  let display = document.getElementById("timerDisplay");
+  let interval = setInterval(()=>{
+    if(t <= 0){
+      clearInterval(interval);
+      display.innerText = "⏰ Time's up!";
+      notify();
+    }else{
+      display.innerText = t + " sec remaining";
+    }
+    t--;
+  },1000);
+}
+
+// Notification
+function notify(){
+  if(Notification.permission !== "granted"){
+    Notification.requestPermission();
+  }else{
+    new Notification("Levin Cross", {body:"Task Completed 🚀"});
+  }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Levin Cross - Live Beyond Ordinary</title>
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{
+  background:#0b0f1a;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ===== AURORA BACKGROUND ===== */
+.aurora{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at 20% 20%, #6a00ff55, transparent 40%),
+              radial-gradient(circle at 80% 30%, #00d4ff33, transparent 40%),
+              radial-gradient(circle at 50% 80%, #ff00ff22, transparent 50%);
+  animation: move 10s infinite alternate;
+  z-index:-2;
+}
+@keyframes move{
+  0%{transform:scale(1) rotate(0deg);}
+  100%{transform:scale(1.2) rotate(10deg);}
+}
+
+/* ===== GLASS CARD ===== */
+.glass{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:20px;
+  margin:15px;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+h1{
+  font-size:3rem;
+  background:linear-gradient(90deg,#00d4ff,#ff00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* BUTTON */
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#00d4ff;
+  color:black;
+  font-weight:bold;
+}
+
+/* INPUT */
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+
+<header class="glass">
+  <h1>Levin Cross</h1>
+  <p>Live Beyond Ordinary</p>
+</header>
+
+<div class="grid">
+
+  <div class="glass">
+    <h2>🔍 Smart Search</h2>
+    <input placeholder="Search..." />
+  </div>
+
+  <div class="glass">
+    <h2>📝 Notes</h2>
+    <textarea rows="4" placeholder="Write notes..."></textarea>
+  </div>
+
+  <div class="glass">
+    <h2>✅ To-Do</h2>
+    <input id="todo" placeholder="Add task"/>
+    <button onclick="addTodo()">Add</button>
+    <ul id="list"></ul>
+  </div>
+
+  <div class="glass">
+    <h2>🧮 Calculator</h2>
+    <input id="calc" placeholder="Enter expression"/>
+    <button onclick="calculate()">Calculate</button>
+    <p id="result"></p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Levin Cross
+</footer>
+
+<script>
+// TO DO LIST
+function addTodo(){
+  let input=document.getElementById("todo");
+  let li=document.createElement("li");
+  li.textContent=input.value;
+  document.getElementById("list").appendChild(li);
+  input.value="";
+}
+
+// CALCULATOR
+function calculate(){
+  let val=document.getElementById("calc").value;
+  try{
+    document.getElementById("result").innerText=eval(val);
+  }catch(e){
+    document.getElementById("result").innerText="Error";
+  }
+}
+
+// SIMPLE SEARCH FILTER (demo)
+document.addEventListener("keyup", function(e){
+  let q=e.target.value?.toLowerCase();
+  if(!q) return;
+  document.querySelectorAll(".glass").forEach(el=>{
+    el.style.display=el.innerText.toLowerCase().includes(q)?"block":"none";
+  });
+});
+</script>
+
+</body>
+</html>
